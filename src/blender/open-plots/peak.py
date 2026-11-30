@@ -1,4 +1,4 @@
-"""peak.py <out-dir>: Frostline Peaks' landmark as a Blender script (OB3, docs/plans/open-plots/build-out-mini-plan.md):
+"""peak.py <out-dir>: Frostline Peaks' landmark as a Blender script (OB3, docs/plans-jake/open-plots/build-out-mini-plan.md):
 the script take of the granite peak with its summit lodge and chair lift, beside the image-to-3D takes on the pick board
 (art/frostline-peaks/round-1-landmark/).
 

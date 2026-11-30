@@ -4,7 +4,7 @@
 > **State:** measured, 2026-11-13.
 
 The coordinator assigned the cache exclusion in meta
-`docs/plans/HOW-WE-BUILD-PLAN.md` TS16d. It already landed in
+`docs/plans-jake/HOW-WE-BUILD-PLAN.md` TS16d. It already landed in
 `8cd0222`: both workflow keys exclude `src/shards/**/*.test.ts`.
 `f4e4abf` guards matching keys and the absence of test-file build
 inputs. No workflow edit is needed.

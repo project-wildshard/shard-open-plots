@@ -9,7 +9,7 @@ declaration, the project's default build, is `defaultShardfile`. One
 idea row is one output, keyed by its output slug, in comments, tests,
 `outputs.json`'s `why` and the README.
 
-Kept: the path `docs/plans/codex-2026-11-08-product-coverage.md` (a
+Kept: the path `docs/plans-jake/codex-2026-11-08-product-coverage.md` (a
 real file's name); the engine's headless loader names and `product`
 keys in the CI proofs every shard repo shares; `test/lift-disposition.json`
 records. Those change with SA23 / SA25 across all shard repos at once.
