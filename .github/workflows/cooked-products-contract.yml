@@ -153,6 +153,8 @@ jobs:
       - name: Select exact candidate runtime after the build
         env:
           CANDIDATE_ENGINE: ${{ env.COOKED_ENGINE_CANDIDATE }}
+          # The products are built above on the pinned engine; the runtime installs its raw commit on purpose.
+          CANDIDATE_EXACT_SOURCE: '1'
         run: node src/scripts/select-candidate.mjs
       - name: Install candidate runtime
         run: pnpm install --no-frozen-lockfile --config.ci=false
