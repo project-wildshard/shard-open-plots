@@ -8,7 +8,7 @@
 //   O ore:   an ore yard of the ore kit: three coal heaps, a lattice crane hanging its bucket over the middle one, two
 //            loaded carts on track, a low basalt retaining wall along its back, embers over the heaps.
 // Their models are the `forges` and `ore` kit families, placed only when the layout's kit has them, like every kit family.
-import { HALF, INNER, pool } from './kit.mjs';
+import { HALF, INNER, nextSeed, pool } from './kit.mjs';
 import { nightMarketBuilders } from './nightMarket.mjs';
 
 /** A stable variant (0 to count - 1) for a piece at tile-local (x, z), so neighbours differ and every bake repeats. */
@@ -34,13 +34,11 @@ const HEAPS = [[-15, 10], [0, 4], [15, 11]];
 /** the foundry's two stacks' mouths (tile-local at scale 1, forge.py's x and -y) and the smithy's, for the smoke */
 const STACKS = { 0: [[1.6, -0.9, 7.4]], 1: [[-2.4, -1.2, 10.6], [2.4, -1.2, 9.8]] };
 
-let seeds = 0;
 /** NM10's moving-light marking (nightMarket.mjs): a tetrahedron (12 cm by default) in Glow whose colour has red alone,
  *  red in [0, 0.5) its seed; the glow graph wanders and blinks it: an ember or a spark here. `steady` marks red in
  *  [0.5, 1), the graph's sky-lantern mode: always lit warm orange, drifting slowly (an ember that never blinks to black). */
 function spark(w, x, y, z, s = 0.12, steady = false) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + (steady ? 0.5 : 0), 0, 0];
+  const c = [w.seed('ember') * 0.5 + (steady ? 0.5 : 0), 0, 0];
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }
@@ -49,8 +47,7 @@ function spark(w, x, y, z, s = 0.12, steady = false) {
  *  red and seeded by green, which the pool graph lifts 2.4 m on a ~3 s loop, drifting and fading: smoke off a stack. */
 function smoke(w, x, y, z, r = 0.4) {
   for (let k = 0; k < 3; k++) {
-    seeds++;
-    const c = [0, (seeds * 0.6180339887) % 1, 1], at = [x + (k - 1) * r / 2, y, z];
+    const c = [0, w.seed('ember'), 1], at = [x + (k - 1) * r / 2, y, z];
     const tip = [[0, r, 0], [0, -r, 0]], ring = [[r, 0, 0], [0, 0, r], [-r, 0, 0], [0, 0, -r]];
     const v = d => [at[0] + d[0], at[1] + d[1], at[2] + d[2]];
     for (let i = 0; i < 4; i++) {
@@ -223,7 +220,7 @@ export const emberForgePlot = {
   // The smoke draws near only (the Pool draw); the sparks are Glow, which the coarse tiles keep, so they are the furnace's
   // motion seen from the road entry: 0.5 m embers glowing and drifting up a 6 m column over each mouth
   models(parts, _kit, layout) {
-    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour) };
+    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour), seed: name => nextSeed(parts, name) };
     for (const [x, y, z] of layout.landmark.stacks ?? []) {
       smoke(writer, x, y + 1.2, z, 1.1);
       for (let i = 0; i < 8; i++) spark(writer, x + Math.sin(i * 2.4) * 0.9, y + 1 + i * 0.75, z + Math.cos(i * 2.4) * 0.9, 0.5, true);

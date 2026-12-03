@@ -7,7 +7,7 @@
 //            glowing motes over the water and a green lamp post on each corner.
 // Their models are the shared `ruins` and `rubble` kit families (scripts/blender/open-plots/ruins.py; Desert Ruin reuses
 // them), placed only when the layout's kit has them, like every kit family.
-import { HALF, INNER, pool } from './kit.mjs';
+import { HALF, INNER, nextSeed, pool } from './kit.mjs';
 import { nightMarketBuilders } from './nightMarket.mjs';
 
 /** sRGB hex to linear RGB (the layout's palette rows) */
@@ -37,10 +37,8 @@ const pick = (x, z, count, salt = 0) => (((Math.round(x * 4) * 7 + Math.round(z 
 /** NM10's moving-light marking (nightMarket.mjs): a mote is a tetrahedron (12 cm by default) in Glow whose colour has no
  *  green, red in [0.5, 1) its seed: the glow graph's steady mode, drifting slowly and never blinking to black (the firefly
  *  mode, red in [0, 0.5), blinked them to black specks: OB6 bar 7). A little blue makes the graph light it emerald. */
-let seeds = 0;
 function mote(w, x, y, z, s = 0.12) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + 0.5, 0, 0.01];
+  const c = [w.seed('mosslight') * 0.5 + 0.5, 0, 0.01];
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }
@@ -307,7 +305,7 @@ export const mosslightPlot = {
   // motion seen from the road entry: 0.5 m motes up a 5 m column at each point
   models(parts, _kit, layout) {
     towerWindows(parts.Glow, layout.landmark, linear(layout.palette.windowGlow ?? layout.palette.lantern));
-    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour) }, k = (layout.landmark.height ?? 35) / 35;
+    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour), seed: name => nextSeed(parts, name) }, k = (layout.landmark.height ?? 35) / 35;
     for (const [x, y, z] of layout.landmark.motes ?? []) {
       for (let i = 0; i < 7; i++) mote(writer, (x + Math.sin(i * 2.4) * 1.2) * k, (y + i * 0.75) * k, (z + Math.cos(i * 2.4) * 1.2) * k, 0.5);
     }

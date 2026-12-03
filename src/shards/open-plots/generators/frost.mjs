@@ -5,7 +5,7 @@
 //   F pines:  a dense pine wood round a small clearing with a cabin.
 // Their models are the frost kit families (scripts/blender/open-plots/frost.py: `lodges`, `pines`), placed only when the
 // layout's kit has them, like every kit family.
-import { HALF, INNER, placePlotModels, plotWriter, pool } from './kit.mjs';
+import { HALF, INNER, nextSeed, placePlotModels, plotWriter, pool } from './kit.mjs';
 import { nightMarketBuilders } from './nightMarket.mjs';
 
 /** sRGB hex to linear RGB (the layout's palette rows) */
@@ -215,10 +215,8 @@ export function liftPlacements(lift, cable, colour) {
 /** NM10's moving-light marking (nightMarket.mjs): a tetrahedron in Glow whose colour has no green, red in [0.5, 1) its seed
  *  (the glow graph's steady mode: drifting slowly, never blinking to black) and full blue, which the graph lights frost
  *  white: a glint of wind-blown snow. */
-let seeds = 0;
 function glint(w, x, y, z, s) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + 0.5, 0, 1];
+  const c = [w.seed('frost') * 0.5 + 0.5, 0, 1];
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }
@@ -240,7 +238,7 @@ export const frostlinePlot = {
     // metres, mirrored into all four), on the plaza outside the peak's foot, their shadows kept on the plaza
     const plaza = plotWriter(parts, kit, new Set(['pines'])), palette = Object.fromEntries(Object.entries(layout.palette).map(([key, hex]) => [key, linear(hex)]));
     for (const [x, z, v] of layout.plazaPines ?? []) for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) pines(plaza, palette, sx * x, sz * z, v, layout.shadows, 61);
-    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour) }, k = (layout.landmark.height ?? 70) / 70;
+    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour), seed: name => nextSeed(parts, name) }, k = (layout.landmark.height ?? 70) / 70;
     for (const [x, y, z] of layout.landmark.glints ?? []) {
       for (let i = 0; i < 7; i++) glint(writer, (x + Math.sin(i * 2.4) * 1.5) * k, (y + i * 0.75) * k, (z + Math.cos(i * 2.4) * 1.5) * k, 0.6);
     }

@@ -52,10 +52,8 @@ function ruin(w, piece, x, z, turns, scale = RUIN_SCALE) {
 
 /** Life (bar 7): a white bird, an `s` m mover in the glow graph's steady mode (red seed in [0.5, 1), no green: drifting
  *  slowly, never blinking to black) at full blue, which the graph lights white (Jungle's egret, jungle.mjs) */
-let seeds = 0;
 function bird(w, x, y, z, s = 1.2) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + 0.5, 0, 1];
+  const c = [w.seed('desert') * 0.5 + 0.5, 0, 1];
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }

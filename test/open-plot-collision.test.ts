@@ -44,15 +44,16 @@ console.log(JSON.stringify(results));`;
   for (const type of ['H', 'S']) expect(new Set(rows.filter(row => row.type === type).map(row => row.geometry)).size).toBe(1);
   // OP1 (43f9809f0d/d141a00252): remove only sky-lantern triangles and
   // resequence firefly/steam phases. All other soup words and posts are exact.
-  // Keep every complete positions/normals/colours/UVs hash strict.
+  // Keep every complete positions/normals/colours/UVs hash strict. DT3g: each build
+  // starts its own seeds, so a row no longer carries the rows before it.
   expect(rows.map(row => row.visual)).toEqual([
     "f0fd0f68f69aa13a90d4364b345d8b69d426346a55e959ff4bdc9067ac517205",
-    "1744853cf161bc7ae06e9c19aa686ab713c5cfd6104fea85a70fb0f536aa3776",
-    "43f54868d628c5b1a1bb7da3daf567cde5e8f91b3897f911551420422e89d7c7",
-    "f65c6d84944d81dd25a2b55000ba6ad9c7a514d8e1e4ac88d0b0d782cfe83968",
-    "301592fb4e43b977574153fe11e63d21c68f36465abebf52efee0210bf4f0a5f",
-    "efd03934e52ef1ee8b46e51714571617beb1f37dabe40100134b88d891e591c5",
-    "d9d8def97e8f55c93f46db2c05684e211b7594aba3bae8f2d9277c59fca068e2",
-    "fb0dead74d436f37b0841303022d4a8b2ed15c20a87ab904f7f7ba3be0b29969"
+    "7c82be9ac5f7ebcc1675b126ef51dac956831ef87aed95845f5bc87b540477fb",
+    "15608d58e2032cf9118aef4723eb972ced28693458822945eaf106dfbd1d0cb8",
+    "c8eb754592529a78aaf4bb9049cafc5007b34859e412277907e8a74b7a56c23c",
+    "89f33f70acc56f10b37fed8a2b262fee59f01054196c8bee18270d69e99a2c7a",
+    "5d6e561c58f3d082320630a4449052abb8ac513f1df128a2589bb2392139c54c",
+    "40e90bc5fc014f8aac06768f3308f5d59af51489b47bb6ce9d79faaba2bfbd1a",
+    "8d6c421bdd4bc54132c9c45f3a0b99438490a3bbedd3d22112e1256b1bccce4b"
 ]);
 });

@@ -45,9 +45,7 @@ function upward(w, a, b, c, colours) {
 }
 /** NM10: the moving lights draw in the Glow part, marked by a vertex colour with no green or blue (no lantern, window,
  *  awning or bulb colour has that) and seeded by its red: a firefly in [0, 0.5), a sky lantern in [0.5, 1). The glow
- *  graph moves and lights them; the same seeds every bake. */
-let seeds = 0;
-const nextSeed = () => { seeds++; return (seeds * 0.6180339887) % 1; };
+ *  graph moves and lights them; the same seeds every bake (the writer's `seed`: one sequence per plot build). */
 /** A small tetrahedron of the Glow part about (x, y, z), `size` its half-width, `seed` its marked colour's red. */
 function mover(w, x, y, z, size, seed) {
   const c = [seed, 0, 0], top = [x, y + size * 1.4, z], a = [x - size, y - size, z - size], b = [x + size, y - size, z - size], d = [x, y - size, z + size * 1.4];
@@ -61,7 +59,7 @@ function firefly(w, x, y, z) { placeMovingLight(w, 'firefly', [x, y, z]); }
  *  ~3 s loop, drifting and fading in and out (24 triangles). */
 function steam(w, x, y, z) {
   for (let k = 0; k < 3; k++) {
-    const c = [0, nextSeed(), 1], r = 0.28, at = [x + (k - 1) * 0.15, y, z];
+    const c = [0, w.seed('night-market'), 1], r = 0.28, at = [x + (k - 1) * 0.15, y, z];
     const tip = [[0, r, 0], [0, -r, 0]], ring = [[r, 0, 0], [0, 0, r], [-r, 0, 0], [0, 0, -r]];
     const v = d => [at[0] + d[0], at[1] + d[1], at[2] + d[2]];
     for (let i = 0; i < 4; i++) {
@@ -74,7 +72,7 @@ function steam(w, x, y, z) {
 function placeMovingLight(w, kind, position) {
   if (kind !== 'firefly' || !Array.isArray(position) || position.length !== 3
     || position.some(value => !Number.isFinite(value))) throw new Error('open-plots: invalid moving light');
-  mover(w, position[0], position[1], position[2], 0.12, nextSeed() * 0.5);
+  mover(w, position[0], position[1], position[2], 0.12, w.seed('night-market') * 0.5);
 }
 /** A lantern on a post of `height` and its pool of light. With the kit's models (RM4, opt-in: the layout's kit) it is
  *  the stone post, paper-lantern bracket or banner post by place, its model emitting the bake's light; without them,

@@ -3,6 +3,18 @@ const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const normalize = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
+/** NM10's moving-light seeds, one golden-ratio sequence per name (each plot module's movers keep their own), owned by the
+ *  build's `parts`: a plot's seeds depend only on that plot, never on what this process built before it. */
+const seedSequences = new WeakMap();
+/** The next seed in [0, 1) of `name`'s sequence in the build that owns `parts`. */
+export function nextSeed(parts, name) {
+  let sequences = seedSequences.get(parts);
+  if (sequences === undefined) { sequences = new Map(); seedSequences.set(parts, sequences); }
+  const n = (sequences.get(name) ?? 0) + 1;
+  sequences.set(name, n);
+  return (n * 0.6180339887) % 1;
+}
+
 /** Plain triangle soup builder: positions, normals, colours, uvs, by material. */
 export class Soup {
   constructor() { this.parts = new Map(); }
@@ -142,7 +154,8 @@ function writer(parts, centre, turns, kit, coarseFamilies) {
   };
   /** whether a tile-local disc of radius `r` keeps clear of every keep-out (a builder asks before it draws round a model) */
   const clear = (x, z, r = 0) => { const at = rect([[x - r, 0, z - r], [x + r, 0, z + r]]); return !zones.some(zone => meets(zone, at)); };
-  const w = { tri, triColours, triChannels, quad, box, sides, floor, solid, lanternEmitter, local, clear, placeModel: undefined, hasModel: () => false };
+  const seed = (name) => nextSeed(parts, name);
+  const w = { tri, triColours, triChannels, quad, box, sides, floor, solid, lanternEmitter, local, clear, seed, placeModel: undefined, hasModel: () => false };
   // RM4: a kit model (kitGlb.mjs) at tile-local (x, z), through this writer's turn and lantern bake; a builder uses its
   // family's models only when the kit placed has that family (the layout's kit). It returns whether the model was placed.
   if (kit?.placeModel !== undefined) {

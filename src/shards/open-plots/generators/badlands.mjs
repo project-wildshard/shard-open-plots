@@ -16,10 +16,8 @@ import { nightMarketBuilders } from './nightMarket.mjs';
 
 /** Life (bar 7): a firefly, a 12 cm mover the glow graph wanders and blinks (Night Market's mover: Glow with no green or
  *  blue, its red the seed in [0, 0.5)) */
-let seeds = 0;
 function firefly(w, x, y, z) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5, 0, 0], s = 0.12;
+  const c = [w.seed('badlands') * 0.5, 0, 0], s = 0.12;
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }

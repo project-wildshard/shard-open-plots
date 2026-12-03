@@ -11,7 +11,7 @@
 //                   round it, lamps either side of the door.
 // Every model is a kit family (alien, trees, lanterns, props), placed only when the layout's kit has it. The market's
 // fireflies stay; the motes are mosslight's steady glow (bar 7).
-import { HALF, INNER, pool } from './kit.mjs';
+import { HALF, INNER, nextSeed, pool } from './kit.mjs';
 import { nightMarketBuilders } from './nightMarket.mjs';
 
 /** A stable variant (0 to count - 1) for a piece at tile-local (x, z), so neighbours differ and every bake repeats. */
@@ -19,10 +19,8 @@ const pick = (x, z, count, salt = 0) => (((Math.round(x * 4) * 7 + Math.round(z 
 
 /** Mosslight's moving-light marking: a mote is a tetrahedron in Glow whose colour has no green, red in [0.5, 1) its
  *  seed: the glow graph's steady mode, drifting slowly and never blinking to black; a little blue lights it green. */
-let seeds = 0;
 function mote(w, x, y, z, s = 0.14) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + 0.5, 0, 0.01];
+  const c = [w.seed('alien') * 0.5 + 0.5, 0, 0.01];
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }
@@ -165,7 +163,7 @@ export const alienPlot = {
   lanternBake: { gain: 0.8, radius: 1.5, cut: 3 },
   ringInKit: true,
   models(parts, _kit, layout) {
-    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour) }, k = (layout.landmark?.height ?? 32) / 32;
+    const writer = { tri: (part, a, b, c, colour) => parts[part].tri(part, a, b, c, colour), seed: name => nextSeed(parts, name) }, k = (layout.landmark?.height ?? 32) / 32;
     for (const [x, y, z] of layout.landmark?.motes ?? []) {
       for (let i = 0; i < 6; i++) mote(writer, (x + Math.sin(i * 2.4) * 1.2) * k, (y + i * 0.8) * k, (z + Math.cos(i * 2.4) * 1.2) * k, 0.45);
     }

@@ -19,11 +19,9 @@ const noFireflies = (w) => new Proxy(w, { get: (target, key) => key === 'tri'
 
 /** Life (bar 7): steam off a stack at (x, y, z): three small octahedra in the additive Pool draw, marked by a vertex colour
  *  with blue and no red and seeded by green, so the pool graph lifts each on its own loop (Night Market's kiosk steam). */
-let seeds = 0;
 function steam(w, x, y, z) {
   for (let k = 0; k < 3; k++) {
-    seeds++;
-    const c = [0, (seeds * 0.6180339887) % 1, 1], r = 0.45, at = [x + (k - 1) * 0.25, y + k * 0.6, z];
+    const c = [0, w.seed('canyon'), 1], r = 0.45, at = [x + (k - 1) * 0.25, y + k * 0.6, z];
     const tip = [[0, r, 0], [0, -r, 0]], ring = [[r, 0, 0], [0, 0, r], [-r, 0, 0], [0, 0, -r]];
     const v = d => [at[0] + d[0], at[1] + d[1], at[2] + d[2]];
     for (let i = 0; i < 4; i++) {

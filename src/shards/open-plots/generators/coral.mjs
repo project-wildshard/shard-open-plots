@@ -26,10 +26,8 @@ const pick = (x, z, count, salt = 0) => (((Math.round(x * 4) * 7 + Math.round(z 
  *  never blinking to black) at full blue, which the graph lights frost white (sp-o3's tint, frost.mjs `glint`); 0.35 m read
  *  1-2 px from the road entry (sp-o3's bar-7 clip at acc0a955d6). High
  *  over the lagoons, so they are the noon plot's motion seen from the road entry with the lamps' flicker. */
-let seeds = 0;
 function gull(w, x, y, z) {
-  seeds++;
-  const c = [((seeds * 0.6180339887) % 1) * 0.5 + 0.5, 0, 1], s = 0.6;
+  const c = [w.seed('coral') * 0.5 + 0.5, 0, 1], s = 0.6;
   const top = [x, y + s * 1.4, z], a = [x - s, y - s, z - s], b = [x + s, y - s, z - s], d = [x, y - s, z + s * 1.4];
   w.tri('Glow', top, b, a, c); w.tri('Glow', top, d, b, c); w.tri('Glow', top, a, d, c); w.tri('Glow', a, b, d, c);
 }
