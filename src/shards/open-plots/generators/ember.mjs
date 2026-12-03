@@ -1,6 +1,6 @@
 // OB4 (open-plots build-out, G978): Ember Forge's tile vocabulary. The shared letters are Night Market's builders
 // (plaza, canals and bends, retinted by the layout's palette: basalt paving, blue lamps, and with the row's `water: "lava"`
-// the canals' water drawn as molten lava, data/lava.graph.json); two theme tiles are Ember's own, both basalt yards whose
+// the canals' water drawn as molten lava, generators/lightGraphs.ts); two theme tiles are Ember's own, both basalt yards whose
 // paved border meets any neighbour ('pppp'):
 //   F forge: a court of the forge kit (scripts/blender/open-plots/forge.py): a two-stack foundry hall across its back,
 //            a smithy either side, an open anvil yard in front, a coal heap in a corner, sparks over the hearths and smoke

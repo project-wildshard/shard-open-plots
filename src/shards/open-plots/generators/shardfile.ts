@@ -1,19 +1,9 @@
 import { emptyShardfile } from '@wildshard/sdk/author';
 import declared from '../outputs.json' with { type: 'json' };
 import source from '../data/source.json' with { type: 'json' };
-import glowFlicker from '../data/glowFlicker.graph.json' with { type: 'json' };
-import poolFlicker from '../data/poolFlicker.graph.json' with { type: 'json' };
-import poolStreaks from '../data/poolStreaks.graph.json' with { type: 'json' };
-import poster from '../data/poster.graph.json' with { type: 'json' };
-import paving from '../data/paving.graph.json' with { type: 'json' };
-import kit from '../data/kit.graph.json' with { type: 'json' };
-import landmark from '../data/landmark.graph.json' with { type: 'json' };
-import landmarkDusk from '../data/landmarkDusk.graph.json' with { type: 'json' };
-import landmarkNoon from '../data/landmarkNoon.graph.json' with { type: 'json' };
-import landmarkCrimson from '../data/landmarkCrimson.graph.json' with { type: 'json' };
-import kitPlanks from '../data/kitPlanks.graph.json' with { type: 'json' };
-import lava from '../data/lava.graph.json' with { type: 'json' };
-import lagoon from '../data/lagoon.graph.json' with { type: 'json' };
+import type { AuthorGraph } from '@wildshard/sdk/bake/materialGraph';
+import { glowFlickerGraph as glowFlicker, lagoonGraph as lagoon, lavaGraph as lava, poolFlickerGraph as poolFlicker, poolStreaksGraph as poolStreaks, posterGraph as poster } from './lightGraphs';
+import { kitGraph as kit, kitPlanksGraph as kitPlanks, landmarkCrimsonGraph as landmarkCrimson, landmarkDuskGraph as landmarkDusk, landmarkGraph as landmark, landmarkNoonGraph as landmarkNoon, pavingGraph as paving } from './ruledGraphs';
 import mapSettings from '../data/map.json' with { type: 'json' };
 import audioBindings from '../data/audioBindings.json' with { type: 'json' };
 import { generatePlotAudioProject, type PlotAudioBinding } from './audioProject';
@@ -23,7 +13,7 @@ import { ideaWorld, type PlotIdea } from './plotBake.mjs';
 
 /** One declared tiled plot per idea. The shared look contains only materials
  *  the tiled worlds bind; the live poster keeps its original graph. */
-const look: { materials: { billboard: { family: string; graph: typeof poster; } };
+const look: { materials: { billboard: { family: string; graph: AuthorGraph; } };
   grade: (typeof source)["look"]["grade"]; clock: string;
   familyLooks: (typeof source)["look"]["familyLooks"]; families: (typeof source)["look"]["families"];
   day: (typeof source)["look"]["day"]; dayOverride: number; keys: (typeof source)["look"]["keys"];
@@ -35,11 +25,11 @@ const { why: _why, ...tiledMaterials } = source.tiledMaterials;
 // emissive family drew them (glow x2.4 +-12 %, pool additive x1.2 +-8 %); the glow also moves and lights the marked
 // fireflies and sky lanterns (kit.mjs `mover`)
 const tiledLook: { materials: {
-  glow: { family: string; graph: typeof glowFlicker; };
-  pool: { family: string; graph: typeof poolFlicker | typeof poolStreaks; };
-  paving: { family: string; graph: typeof paving; }; kit: { family: string; graph: typeof kit; };
-  landmark: { family: string; graph: typeof landmark; };
-  water: (typeof source)["tiledMaterials"]["water"] | { family: string; graph: typeof lava | typeof lagoon; };
+  glow: { family: string; graph: AuthorGraph; };
+  pool: { family: string; graph: AuthorGraph; };
+  paving: { family: string; graph: AuthorGraph; }; kit: { family: string; graph: AuthorGraph; };
+  landmark: { family: string; graph: AuthorGraph; };
+  water: (typeof source)["tiledMaterials"]["water"] | { family: string; graph: AuthorGraph; };
   billboard: (typeof look)["materials"]["billboard"];
 }; grade: (typeof look)["grade"]; clock: string;
   familyLooks: (typeof look)["familyLooks"]; families: (typeof look)["families"];
@@ -76,16 +66,16 @@ function project(row: { readonly slug: string; readonly idea: string; readonly n
   // OB10: `landmarkLight: "crimson"` keeps the gate's dusk light and deepens its reds to crimson (Night Market's gate)
   const daylit = row.landmarkLight === 'dusk' ? landmarkDusk : row.landmarkLight === 'noon' ? landmarkNoon : row.landmarkLight === 'crimson' ? landmarkCrimson : undefined;
   const lit = daylit === undefined ? tiledLook : { ...tiledLook, materials: { ...tiledLook.materials, landmark: { family: 'graph', graph: daylit } } };
-  // OB4: a row's `water: "lava"` draws its water as molten lava (data/lava.graph.json: unlit, its vertex colour as the
+  // OB4: a row's `water: "lava"` draws its water as molten lava (lightGraphs.ts: unlit, its vertex colour as the
   // molten colour, dark crust plates drifting over it in world metres), the lava kind any volcanic plot shares
-  // OB5: `water: "lagoon"` draws it as a shallow lagoon (data/lagoon.graph.json: its vertex colour lifted, a slow swell and
+  // OB5: `water: "lagoon"` draws it as a shallow lagoon (lightGraphs.ts: its vertex colour lifted, a slow swell and
   // a bright caustic web where two drifting world-metre noise fields cross), the lagoon kind any tropical plot shares
   const waterGraph = row.water === 'lava' ? lava : row.water === 'lagoon' ? lagoon : undefined;
   const molten = waterGraph === undefined ? lit : { ...lit, materials: { ...lit.materials, water: { family: 'graph', graph: waterGraph } } };
-  // OB2: a row's `kitGround: "planks"` rules its ground as boardwalk boards in place of flagstones (data/kitPlanks.graph.json:
-  // the kit graph with its own ground rule, src/scripts/open-plots/ruled-graphs.py)
+  // OB2: a row's `kitGround: "planks"` rules its ground as boardwalk boards in place of flagstones (ruledGraphs.ts:
+  // the kit graph with its own ground rule)
   const planked = row.kitGround === 'planks' ? { ...molten, materials: { ...molten.materials, kit: { family: 'graph', graph: kitPlanks } } } : molten;
-  // OB2: a row's `pool: "streaks"` draws its pools in the streak pool graph (data/poolStreaks.graph.json: the pool flicker,
+  // OB2: a row's `pool: "streaks"` draws its pools in the streak pool graph (lightGraphs.ts: the pool flicker,
   // plus the lanterns' reflections the bake lays on its water, kit.mjs waterStreaks, stretched toward the camera)
   const tiled = row.pool === 'streaks' ? { ...planked, materials: { ...planked.materials, pool: { family: 'graph', graph: poolStreaks } } } : planked;
   if (row.layout !== undefined) return { ...emptyShardfile(identity), identity, accent: row.accent, spawn: source.spawn, look: { ...tiled, keys, grade, day, dayOverride },

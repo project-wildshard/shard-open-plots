@@ -187,7 +187,7 @@ export function pool(w, x, z, radius, colour, y = 0.08) {
  * Lantern reflections on still water (OB2, Lantern Bayou): a streak in the Pool part under each low emitter within
  * `reach` metres of water, at the water's level. It is a small quad at the emitter's foot whose uv carries its corner
  * (x: 1 + along in [0, 1], y: side +-1; every other Pool corner keeps uv 0): the streak pool graph
- * (data/poolStreaks.graph.json) stretches it toward the camera and shades it, in the Pool's own additive draw. The
+ * (lightGraphs.ts poolStreaksGraph) stretches it toward the camera and shades it, in the Pool's own additive draw. The
  * boardwalks cover what reaches under them. Returns the number of streaks.
  */
 export function waterStreaks(pools, water, emitters, { reach = 5, low = 8, lift = 0.03 } = {}) {

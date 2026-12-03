@@ -1,10 +1,9 @@
 {
-  "content": "88904e5cf0646ac7499d394ce2686e2dd330a325ef421679992b7d931d25a4f3",
-  "captured": "2026-11-27T12:20:47.896Z",
+  "content": "41517a6d2abc28da6ccf0f995b1334ef7e5376eb4b3c97ec03b9890c33ac55f9",
+  "captured": "2026-12-03T08:43:59.502Z",
   "base": "auto re-stamp: curated art unchanged, content moved (wildshard build)",
   "card": {
     "thumbs/card.jpg": "81e7d607845da6d71956560feb86b44edebfd32cd861bdc8e334bfd74b028763"
   },
-  "curated": true,
-  "look": "efef9a29f78fccdb8bcdfec45ab5359778188746bc9aa58cfb8f5d56d3e12e5a"
+  "curated": true
 }
