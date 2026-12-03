@@ -1,4 +1,4 @@
-// Shared G726/OP4 capture: scripts/browser-lane.sh --max 30 node src/scripts/capture-night-market-domes.mjs --base=URL --pin=SHA --out=DIR [--milestone=RM2|RM3|END] [--domes=A1,A2,D1,D2] [--clip=<view>]
+// Shared G726/OP4 capture: wildshard lane browser --max 30 -- node src/scripts/capture-night-market-domes.mjs --base=URL --pin=SHA --out=DIR [--milestone=RM2|RM3|END] [--domes=A1,A2,D1,D2] [--clip=<view>]
 // Existing free camera only: no forced tile residency, changed world visibility, lens defaults, fog or far plane.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

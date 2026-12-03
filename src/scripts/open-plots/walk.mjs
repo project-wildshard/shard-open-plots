@@ -1,5 +1,5 @@
 // Live maintained routes against the same immutable preview as OB8's readings.
-// scripts/browser-lane.sh node src/scripts/open-plots/walk.mjs --base=URL --pin=SHA --plot=IDEA --out=FILE
+// wildshard lane browser -- node src/scripts/open-plots/walk.mjs --base=URL --pin=SHA --plot=IDEA --out=FILE
 import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';

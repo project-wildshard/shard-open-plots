@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/browser-lane.sh node src/scripts/open-plots/life-capture.mjs --plot=ember-forge --base=URL --pin=SHA --sources=regions.json --out=NEW_DIR
+// wildshard lane browser -- node src/scripts/open-plots/life-capture.mjs --plot=ember-forge --base=URL --pin=SHA --sources=regions.json --out=NEW_DIR
 import {readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {captureLifeClip,lifeSummary} from './ob2.mjs';

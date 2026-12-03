@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // One browser-lane command captures all eight domes and makes sheets for any registered plot list.
-// scripts/browser-lane.sh --max 45 node src/scripts/open-plots/capture.mjs --base=URL --pin=FULL_SHA --plots=slug,slug,slug --out=tmp/plot-domes
+// wildshard lane browser --max 45 -- node src/scripts/open-plots/capture.mjs --base=URL --pin=FULL_SHA --plots=slug,slug,slug --out=tmp/plot-domes
 import { capturePlotDomes } from '../capture-plot-domes.mjs';
 import { readCaptureRegistry } from './capture-inputs.mjs';
 

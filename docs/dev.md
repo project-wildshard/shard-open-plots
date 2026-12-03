@@ -77,7 +77,7 @@ through the engine browser lane with the exact preparation preview:
 
 ```sh
 WILDSHARD_PREPARATION_URL=http://127.0.0.1:<preview-port> \
-  ../engine/scripts/browser-lane.sh pnpm pack:shards
+  pnpm exec wildshard lane browser -- pnpm pack:shards
 ```
 
 The recipe refuses an unprepared draft without that URL, or measures the
@@ -98,3 +98,11 @@ The engine0.1.2 extension declares its installed author-tool dependencies;
 source pins and package resolution records stay unchanged.
 The literal dev command still looks for an absent project assets directory.
 The eighteen-product Ring 2 proof does not establish author browser readiness.
+
+## Goldens
+
+The 8-view plot boards against `art/goldens/<plot>/` are engine's
+`goldens` skill, its "Open plots" section: run from this checkout with
+this repo's `src/scripts/goldens/capture.mjs` and engine's board and
+preview (`../engine`). The `wildshard-goldens` skill here refreshes the
+hero and the proof tape, not these boards.

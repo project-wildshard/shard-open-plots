@@ -1,5 +1,5 @@
 import { KEYCHAIN_ARGS } from '../.kit/chromium-keychain.mjs';
-// Shared live phone capture owner. Invoked only under scripts/browser-lane.sh.
+// Shared live phone capture owner. Invoked only under `wildshard lane browser`.
 import {chromium,devices} from "../browser-playwright.mjs";
 import {existsSync} from 'node:fs';
 import {developerSettings,saveFixture,hideDeveloperOverlays,harnessPins} from '@wildshard/sdk/headless/scripts/debug-settings.mjs';

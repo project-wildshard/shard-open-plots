@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // G987: SHARD SELECT card art for the built open plots, captured live in the engine (phone tier, 2x, iPhone 16 Pro).
-// capture: scripts/browser-lane.sh node src/scripts/open-plots/card-capture.mjs --base=URL --pin=SHA --out=NEW_DIR [--plots=a,b] [--views=a,b]
+// capture: wildshard lane browser -- node src/scripts/open-plots/card-capture.mjs --base=URL --pin=SHA --out=NEW_DIR [--plots=a,b] [--views=a,b]
 //   writes <out>/<idea>-<view>-{portrait,landscape}.png for every candidate view
 // encode:  node src/scripts/open-plots/card-capture.mjs --encode=<out> --pick=idea:portraitView:landscapeView,...
 //   writes src/shards/open-plots/thumbs/<idea>{,-portrait,-landscape}.jpg in the main shards' card formats (thumb from landscape)

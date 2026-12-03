@@ -65,7 +65,7 @@ fallback is reported as working audio.
 Capture and check a live plot in one command (the destination must be new):
 
 ```sh
-scripts/browser-lane.sh --max 10 node src/scripts/open-plots/life-capture.mjs --plot=ember-forge --base=http://127.0.0.1:4404 --pin=FULL_SHA --sources=tmp/regions.json --out=tmp/ember-life
+wildshard lane browser --max 10 -- node src/scripts/open-plots/life-capture.mjs --plot=ember-forge --base=http://127.0.0.1:4404 --pin=FULL_SHA --sources=tmp/regions.json --out=tmp/ember-life
 ```
 
 `regions.json` is the `sources` array below. Select its two disjoint regions
@@ -140,7 +140,7 @@ browser is launched by this helper. The old dome JPEG mode is unchanged.
 Capture and compose the board directly for any of the five plot slugs:
 
 ```sh
-scripts/browser-lane.sh --max 10 node src/scripts/open-plots/comparison.mjs --plot=ember-forge --base=http://127.0.0.1:4404 --pin=FULL_SHA --out=tmp/ember-comparison
+wildshard lane browser --max 10 -- node src/scripts/open-plots/comparison.mjs --plot=ember-forge --base=http://127.0.0.1:4404 --pin=FULL_SHA --out=tmp/ember-comparison
 ```
 
 The command reads the plot's round-62 reference from its recipe and uses the
@@ -262,7 +262,7 @@ keep its refusal. This live runner reads the maintained route from the
 preview's exact source and drives the actual resident through that route:
 
 ```sh
-scripts/browser-lane.sh --max 5 node src/scripts/open-plots/walk.mjs \
+wildshard lane browser --max 5 -- node src/scripts/open-plots/walk.mjs \
   --base=<url> --pin=<full-sha> --plot=mosslight-ruins \
   --out=tmp/ob8/mosslight-walk.json
 ```

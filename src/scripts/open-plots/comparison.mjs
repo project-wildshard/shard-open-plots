@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // One command per plot: live matched four-camera phone captures and bar-5 board.
-// scripts/browser-lane.sh node src/scripts/open-plots/comparison.mjs --plot=ember-forge --base=URL --pin=SHA --out=NEW_DIR
+// wildshard lane browser -- node src/scripts/open-plots/comparison.mjs --plot=ember-forge --base=URL --pin=SHA --out=NEW_DIR
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {parseArgs} from 'node:util';

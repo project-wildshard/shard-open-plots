@@ -12,7 +12,7 @@ Eight fixed, repeatable cameras per built plot: the regression set. Each plot fo
 `board.jpg` with each view's score burned in.
 
 **Capture.** Preview `d3b32d2-mw0ppw9a` (runtime-identical to HEAD `fd04f55`: docs-only diff). Chromium as iPhone 16 Pro
-portrait 402×603, phone tier, 2× render scale, 62° horizontal FOV, live clock, muted, through `scripts/browser-lane.sh`.
+portrait 402×603, phone tier, 2× render scale, 62° horizontal FOV, live clock, muted, through `wildshard lane browser`.
 Normal grid entry into the plot, the player posed at the view's `player` point (streaming anchor, so the near tiles draw
 at L0), then the free camera (the dome harness's `onLate` override) at `eye` → `look` once the grid's residency settles.
 World = plot-local + `origin` in `cameras.json`.
@@ -20,7 +20,7 @@ World = plot-local + `origin` in `cameras.json`.
 **Re-shoot (G998).** One command captures eight views and runs the existing GOLDEN · NOW board with SSIM per view:
 
 ```bash
-scripts/browser-lane.sh --max 20 uv run --with pillow --with numpy node \
+wildshard lane browser --max 20 -- uv run --with pillow --with numpy node \
   art/open-plots/golden-2026-11-03/capture.mjs --plot=night-market \
   --base=http://127.0.0.1:4400/ --out=tmp/golden-night-market-new
 ```

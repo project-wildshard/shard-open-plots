@@ -133,7 +133,7 @@ try {
   finally {await context.close();}
 } finally {await owner.close();}
 try {
-  execFileSync(python,[arg('board','../engine/scripts/goldens/board.py'),'--goldens','art/goldens','--plot',plot,'--now',join(folder,'raw'),'--out',join(folder,'board'),'--label',`NOW ${source.build} UNREVIEWED`],{stdio:'inherit'});
+  execFileSync(python,[arg('board','../engine/src/scripts/goldens/board.py'),'--goldens','art/goldens','--plot',plot,'--now',join(folder,'raw'),'--out',join(folder,'board'),'--label',`NOW ${source.build} UNREVIEWED`],{stdio:'inherit'});
   report.board={file:join('board',`board-${plot}.jpg`),sha256:createHash('sha256').update(readFileSync(join(folder,'board',`board-${plot}.jpg`))).digest('hex'),verdict:'unreviewed'};
   report.complete=true;save();
 } catch(error) {report.errors.push(String(error));save();throw error;}

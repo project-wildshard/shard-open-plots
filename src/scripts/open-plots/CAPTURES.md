@@ -9,7 +9,7 @@ views per dome. `convention` records approved versus TEMPLATE provenance.
 After the normal pinned preview is READY and the machine turn is granted:
 
 ```sh
-scripts/browser-lane.sh --max 45 node src/scripts/open-plots/capture.mjs \
+wildshard lane browser --max 45 -- node src/scripts/open-plots/capture.mjs \
   --base=http://127.0.0.1:4400 --pin=FULL_40_CHARACTER_SOURCE_SHA \
   --plots=open-plot-night-market,open-plot-lantern-bayou,open-plot-showcase-template \
   --junction=-0.5,1.5 --out=tmp/open-plots-capture
