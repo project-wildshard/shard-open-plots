@@ -32,3 +32,6 @@ tmp/
 /src/shards/open-plots/discovery.open-plot-starfall-observatory.generated.ts
 /src/shards/open-plots/discovery.open-plot-thin-ice.generated.ts
 /.owner
+
+# A stale untracked build folder from 2026-11-25, kept on disk (meta PLAN-FORMAT D9).
+/public/
