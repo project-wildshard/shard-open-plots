@@ -38,13 +38,16 @@ test('Night Market road B lowers only its layout curtain and keeps road A poster
 })
 
 test('all plot poster faces use the unlit map or baked mean without fog', () => {
-  for (const output of Object.values(worldDeclarations))
-    expect(output.look.materials.billboard).toMatchObject({
+  for (const output of Object.values(worldDeclarations)) {
+    const billboard = output.look.materials.billboard
+    expect(billboard).toMatchObject({
       family: 'graph',
-      graph: {
-        model: 'unlit',
-        effectState: { fog: false },
-        nodes: { picture: { op: 'meshMap', name: 'colourOrVertex' } },
-      },
+      graph: { model: 'unlit', effectState: { fog: false } },
     })
+    // graph() names its nodes n0, n1, ... (DEV-TOOLS DT3c): the poster reads the mesh's map by its bound name, at any id
+    expect(Object.values(billboard.graph.nodes)).toContainEqual({
+      op: 'meshMap',
+      name: 'colourOrVertex',
+    })
+  }
 })

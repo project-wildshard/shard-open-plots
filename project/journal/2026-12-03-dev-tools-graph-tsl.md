@@ -19,3 +19,15 @@
   and only hashes and graph-blob byte counts moved.
 - `.oxlintrc.author.json` is the 5-line extend, every author rule on;
   pnpm lint and the type-aware lint `wildshard check` runs are clean.
+
+## The poster test read a node id (ci 47070030417)
+
+The conversion's push went red in author-tests: the poster test asked
+for the hand graph's node id `picture`, and graph() names its nodes
+n0, n1, ... The look is the same, so the test now asks that some node
+reads the mesh map named colourOrVertex, at any id.
+
+Its build-twice and products jobs stay red on the tile bake: sdk
+0.9.13's same-bytes pass left each tile row on the old PNG's bytes.
+That fix is in sharddev (fix(sdk): packed images lower their tile
+rows); this repo goes green on the SDK release after it and its bump.
