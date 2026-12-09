@@ -12,5 +12,12 @@
     "hash": "afddc80e795ee4b92ba4917417dd8c9955b849f298785e78f3369f19d90a4504",
     "channel": "prod",
     "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
+  },
+  "open-plot-coral-drift": {
+    "version": "0.0.5",
+    "revision": 6,
+    "hash": "2c2461b78c6edab292f4b78170ecfbe69082389e30a8b13eb1f6e320408693d6",
+    "channel": "prod",
+    "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
   }
 }
