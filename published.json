@@ -5,5 +5,12 @@
     "hash": "b7c0db6ed54af9c526b656ab6817a305041a1f73f05574fc81b738e33bcc5d1c",
     "channel": "prod",
     "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
+  },
+  "open-plot-clockwork-canyon": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "afddc80e795ee4b92ba4917417dd8c9955b849f298785e78f3369f19d90a4504",
+    "channel": "prod",
+    "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
   }
 }
