@@ -82,5 +82,12 @@
     "hash": "90ca37cd35a97207c227b590054fc3328234a6404e834fff731fc7eb5fdba8c6",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-frostline-peaks": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "c2d118b8610f808a5ffe246eb351d5e85f6de2c6c3f97150bc5aa7e6857ccc8e",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
