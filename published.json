@@ -33,5 +33,12 @@
     "hash": "fc4d482b49d758fdf7e14025817d5d3dbc0e0446d2a9fbb8866f6ec67bb0e7c3",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-ember-forge": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "4e40f406779b11d5635f113b924da2e78fa87f0df40b7f3b3e85d27f7f3a1ee7",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
