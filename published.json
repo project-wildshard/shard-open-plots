@@ -26,5 +26,12 @@
     "hash": "a3de6a0786151080238129fe7db09c720d587886f056c9de57811332289c9339",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-jungle-ziggurat": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "fc4d482b49d758fdf7e14025817d5d3dbc0e0446d2a9fbb8866f6ec67bb0e7c3",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
