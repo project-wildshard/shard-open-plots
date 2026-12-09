@@ -47,5 +47,12 @@
     "hash": "bb0a78074dc4def3a1731f63024ee5e42f4ac930292ac2e1f7c0107ec719bed7",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-saltwind-lighthouse": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "76ca03ada739def37f9fb51ae8db3e91a13d2fd756b064cf4a42e70e84978432",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
