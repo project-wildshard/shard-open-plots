@@ -40,5 +40,12 @@
     "hash": "4e40f406779b11d5635f113b924da2e78fa87f0df40b7f3b3e85d27f7f3a1ee7",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-mosslight-ruins": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "bb0a78074dc4def3a1731f63024ee5e42f4ac930292ac2e1f7c0107ec719bed7",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
