@@ -68,5 +68,12 @@
     "hash": "d0cd99b183fd196ef06968d4f0cd440105bfc8357f26636b5210accd720cf415",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-sky-harbor": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "50b398ed02862b5d76585d3eb83cbf73aebcfe2765aabeb5691e5785909609dd",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
