@@ -61,5 +61,12 @@
     "hash": "cfa5abab71e7407d9acff83485e3d31dd032f75cea7a083b8f15fa164cca61f3",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-lantern-bayou": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "d0cd99b183fd196ef06968d4f0cd440105bfc8357f26636b5210accd720cf415",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
