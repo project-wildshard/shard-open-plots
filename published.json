@@ -54,5 +54,12 @@
     "hash": "76ca03ada739def37f9fb51ae8db3e91a13d2fd756b064cf4a42e70e84978432",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-patchwork-fairground": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "cfa5abab71e7407d9acff83485e3d31dd032f75cea7a083b8f15fa164cca61f3",
+    "channel": "prod",
+    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
   }
 }
