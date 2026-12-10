@@ -105,11 +105,11 @@
     "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
   },
   "open-plot-starfall-observatory": {
-    "version": "0.0.5",
-    "revision": 5,
-    "hash": "47122fafdf391c0203c98107a44def806ca4c2dd325d3c24ed46c22a592c53e1",
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "62657ed516a73453b94c395b225265885094d310c88385d72ea6b1aa084c8c76",
     "channel": "prod",
-    "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-desert-ruin": {
     "version": "0.0.6",
