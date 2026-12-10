@@ -7,11 +7,11 @@
     "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-clockwork-canyon": {
-    "version": "0.0.5",
-    "revision": 5,
-    "hash": "afddc80e795ee4b92ba4917417dd8c9955b849f298785e78f3369f19d90a4504",
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "8c7456e329e65c5c6162c27285f46a22fb572c4a285957a064b2dfb99971a5e8",
     "channel": "prod",
-    "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-coral-drift": {
     "version": "0.0.6",
