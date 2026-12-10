@@ -110,5 +110,12 @@
     "hash": "47122fafdf391c0203c98107a44def806ca4c2dd325d3c24ed46c22a592c53e1",
     "channel": "prod",
     "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
+  },
+  "open-plot-desert-ruin": {
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "1f21e2aa85b59247641050ca94301e00b52544e5a338ff25fefe65ce4c6792e9",
+    "channel": "prod",
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   }
 }
