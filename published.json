@@ -28,11 +28,11 @@
     "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-jungle-ziggurat": {
-    "version": "0.0.5",
-    "revision": 5,
-    "hash": "fc4d482b49d758fdf7e14025817d5d3dbc0e0446d2a9fbb8866f6ec67bb0e7c3",
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "ff41dfa7540765823acc555babfe020f339f65d07a02e2a122891f9411e7ab4e",
     "channel": "prod",
-    "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-ember-forge": {
     "version": "0.0.6",
