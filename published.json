@@ -89,5 +89,12 @@
     "hash": "c2d118b8610f808a5ffe246eb351d5e85f6de2c6c3f97150bc5aa7e6857ccc8e",
     "channel": "prod",
     "commit": "cee45981d396eede4d427a2147e39fedc4e69d69"
+  },
+  "open-plot-sky-race": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "4f92b02660e5cad90b47c604b854b2127c86ce2066219934f998c7e01b318ef1",
+    "channel": "prod",
+    "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
   }
 }
