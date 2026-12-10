@@ -1,10 +1,10 @@
 {
   "open-plot-alien-plain": {
-    "version": "0.0.5",
-    "revision": 5,
-    "hash": "b7c0db6ed54af9c526b656ab6817a305041a1f73f05574fc81b738e33bcc5d1c",
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "66f0cb30ff3f55239124f20b5159d80b058c501dc610e47e7721d4ca43668aaa",
     "channel": "prod",
-    "commit": "17116c7ceb05339e7fd028c39dfbd0e5d54e6219"
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-clockwork-canyon": {
     "version": "0.0.5",
