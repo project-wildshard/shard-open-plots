@@ -96,5 +96,12 @@
     "hash": "4f92b02660e5cad90b47c604b854b2127c86ce2066219934f998c7e01b318ef1",
     "channel": "prod",
     "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
+  },
+  "open-plot-thin-ice": {
+    "version": "0.0.5",
+    "revision": 6,
+    "hash": "e805cb23e9a9f6593820f5a061e2dfa2b380b3a0b1ab6549a5190acbc9f56425",
+    "channel": "prod",
+    "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
   }
 }
