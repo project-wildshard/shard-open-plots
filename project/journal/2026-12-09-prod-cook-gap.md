@@ -13,3 +13,12 @@ coral-drift) were cooked at both and pinned.
 Nothing cooks a new head at an older cook, so a re-dispatch can't help until production runs the box's build. The
 coordinator's rule from this: upload only while staging and production run the same engine release. Once v0.1.133 is
 live on both, its cook covers every head and the ten shard-pins go again.
+
+## After v0.1.133 (2026-12-10)
+
+v0.1.133 went live on both channels at about 00:48Z, one cook (002713) for both. All ten passed the cooked-index
+check at production's cook, and their shard-pins went again by hand in two batches of five (the sweep doesn't retry
+a pin that already failed). All ten succeeded. Then Sky Race, Starfall Observatory (0.0.5 r5) and Thin Ice (0.0.5 r6)
+went up to prod together at the green tip 389b7b8 and pinned. Desert Ruin r5 pinned too, once staging's grid
+placed it (api-server journal 2026-12-10-staging-grid-hidden-plots.md). That's all 17 open plots at 0.0.5 on prod,
+each with an engine pin branch.
