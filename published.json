@@ -103,5 +103,12 @@
     "hash": "e805cb23e9a9f6593820f5a061e2dfa2b380b3a0b1ab6549a5190acbc9f56425",
     "channel": "prod",
     "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
+  },
+  "open-plot-starfall-observatory": {
+    "version": "0.0.5",
+    "revision": 5,
+    "hash": "47122fafdf391c0203c98107a44def806ca4c2dd325d3c24ed46c22a592c53e1",
+    "channel": "prod",
+    "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
   }
 }
