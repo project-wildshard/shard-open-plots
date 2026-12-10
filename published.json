@@ -91,11 +91,11 @@
     "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-sky-race": {
-    "version": "0.0.5",
-    "revision": 5,
-    "hash": "4f92b02660e5cad90b47c604b854b2127c86ce2066219934f998c7e01b318ef1",
+    "version": "0.0.6",
+    "revision": 6,
+    "hash": "224488c331ed1c09446094eec2e93b2f934a1e5e5cba24894268e6b27d14a951",
     "channel": "prod",
-    "commit": "389b7b8f28899f5f91fe7b09541ded88ee91225f"
+    "commit": "711ece9902a5bebe9b628913a339de487cddfd9e"
   },
   "open-plot-thin-ice": {
     "version": "0.0.5",
