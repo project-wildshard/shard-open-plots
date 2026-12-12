@@ -77,11 +77,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-fossil-badlands": {
-    "version": "0.0.8",
-    "revision": 8,
-    "hash": "0d8e5681a9ca92357f468e51fd5769a73432fd1b49e704c5daffa4eb8f4e5cf2",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 9,
+    "hash": "b120844d316a4e5f76d17a694d807113f2d1be1464a2f612947f968bf2bfe99f",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-frostline-peaks": {
     "version": "0.0.8",
