@@ -98,11 +98,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-thin-ice": {
-    "version": "0.0.7",
-    "revision": 8,
-    "hash": "631bc0f46bdb7d602459699d1d9220318778184fd46b826b12bfd2ff8e658368",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 9,
+    "hash": "410b5ff79b55ba18621a0ca3c699d6e9a139b38a96599e04fe6c27363396cf2e",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-starfall-observatory": {
     "version": "0.0.8",
