@@ -1,6 +1,6 @@
 {
   "name": "@wildshard/shard-open-plots",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "private": true,
   "description": "Open Plots: a Wildshard shard.",
   "type": "module",
