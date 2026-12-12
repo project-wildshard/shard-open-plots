@@ -21,11 +21,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-night-market": {
-    "version": "0.0.7",
-    "revision": 7,
-    "hash": "1ff88b12336a4ad85b6c6a13b0bf6b6c20c376d5ead5ebeccea94f383abfac4a",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 8,
+    "hash": "ecf68cb3ceb80efb0465f35be6447efaf1f34d617fdfa05e92ab3d8af35b7678",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-jungle-ziggurat": {
     "version": "0.0.7",
