@@ -63,11 +63,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-lantern-bayou": {
-    "version": "0.0.8",
-    "revision": 8,
-    "hash": "9e39640f4fbca9a57c3caed9d84027e44d112cd90c0c04e8c705c5d6dc551175",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 9,
+    "hash": "16f5e9e01127b99e03639a6cf7e4c7f9b6baf8bc6ee14f94ce3397665e0574cc",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-sky-harbor": {
     "version": "0.0.9",
