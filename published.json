@@ -42,11 +42,11 @@
     "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
   },
   "open-plot-mosslight-ruins": {
-    "version": "0.0.7",
-    "revision": 7,
-    "hash": "bea969cedcacbbfb254547d70ec36bd6b4ee734cfbd6699c3d64336409a72ace",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 8,
+    "hash": "0ac5c97671396f9400ee0ad310706dad72380734f33fa97fb105219ad4584432",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-saltwind-lighthouse": {
     "version": "0.0.7",
