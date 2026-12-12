@@ -49,11 +49,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-saltwind-lighthouse": {
-    "version": "0.0.8",
-    "revision": 8,
-    "hash": "b348421da26ef749fc348cfefe8dda2fadd131c294e8d129db22bbce0c26e27c",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 9,
+    "hash": "e97955208562a244cf6c32a44bd919595a00534f79220b32f3166820cc37b39e",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-patchwork-fairground": {
     "version": "0.0.8",
