@@ -14,11 +14,11 @@
     "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-coral-drift": {
-    "version": "0.0.8",
-    "revision": 9,
-    "hash": "e379b07ebec97af46287505621b936fc9655ca24ce1bcfb1ef7d49bd4d78d7e5",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 10,
+    "hash": "901c47ced69d8e268d61bd770837290aaa18f18eef0d9f25a872ebefe841403f",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-night-market": {
     "version": "0.0.8",
