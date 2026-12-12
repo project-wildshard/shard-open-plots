@@ -35,11 +35,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-ember-forge": {
-    "version": "0.0.8",
-    "revision": 8,
-    "hash": "fdf31bd027b03ad3010b1c47559ee6fe7f081d4e9cf942cfe739b9ebe2935a50",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 9,
+    "hash": "b4c014f3555f2f892b6a983ebef53fa7a2d3df8ada586e10177c0b0e863ce4f8",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   },
   "open-plot-mosslight-ruins": {
     "version": "0.0.8",
