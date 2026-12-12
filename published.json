@@ -56,11 +56,11 @@
     "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
   },
   "open-plot-patchwork-fairground": {
-    "version": "0.0.7",
-    "revision": 7,
-    "hash": "c930d4a33e976536d5b16b9c0d2655f26908878c0f45a9835bd210384a094811",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 8,
+    "hash": "8bfd7bc14e06c4cd0f18926c527e5732850bee5064c06ff93deb7a6129db5fcf",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-lantern-bayou": {
     "version": "0.0.7",
