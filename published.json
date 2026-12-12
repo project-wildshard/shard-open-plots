@@ -84,11 +84,11 @@
     "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
   },
   "open-plot-frostline-peaks": {
-    "version": "0.0.7",
-    "revision": 7,
-    "hash": "af0eca027e1eb7bab4fc0fae87de7e0326dd5f9d684340a07d85178d280384bf",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 8,
+    "hash": "921c236eb17c6f2d1f48fe240f27cee4e69abf799510af5700b67f2ded6669bf",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-sky-race": {
     "version": "0.0.7",
