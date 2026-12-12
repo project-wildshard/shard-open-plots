@@ -112,10 +112,10 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-desert-ruin": {
-    "version": "0.0.8",
-    "revision": 8,
-    "hash": "1f073d019362a07897184cbf2832c379f7d898b575a1ddafc4f3a3dd7d985279",
-    "channel": "staging",
-    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
+    "version": "0.0.9",
+    "revision": 9,
+    "hash": "1d0120f2698147fbdbff89f799588ce56a4b1a004bc48f2feb309325567caeed",
+    "channel": "prod",
+    "commit": "2fd168157742f2a3eda10ad733b2920a19d2a67f"
   }
 }
