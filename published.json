@@ -70,11 +70,11 @@
     "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-sky-harbor": {
-    "version": "0.0.7",
-    "revision": 7,
-    "hash": "72538b6b7c000d58be4d9d9e229206d3fb67e6e04ab6e1829c1306e11e02a7b2",
-    "channel": "prod",
-    "commit": "e6147bfb14d6cbc05aa1b69299ac1101735c0b0b"
+    "version": "0.0.8",
+    "revision": 8,
+    "hash": "fceeeda59157dfad893e325ba9ba5cc7adb4ae02723ddc3106560b3808a6631a",
+    "channel": "staging",
+    "commit": "5b478d42b80d2234c580f15bdc9f1c848d19c136"
   },
   "open-plot-fossil-badlands": {
     "version": "0.0.8",
